@@ -1,0 +1,15 @@
+[Unit]
+Description=Azurite Local Azure Storage Emulator
+After=network.target
+
+[Service]
+User=root
+Group=root
+Environment="PATH=/root/.nvm/versions/node/v22.14.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/root/.nvm/versions/node/v22.14.0/bin/node /root/.nvm/versions/node/v22.14.0/bin/azurite --skipApiVersionCheck --disableProductStyleUrl --blobHost 0.0.0.0 --loose --blobPort 10000 --queueHost 0.0.0.0 --queuePort 10001 --tableHost 0.0.0.0 --tablePort 10002 --location /opt/azurite
+Restart=always
+StandardOutput=append:/var/log/azurite.log
+StandardError=append:/var/log/azurite.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=code-push Service
+After=network.target
+
+[Service]
+ExecStart=/root/.nvm/versions/node/v22.14.0/bin/node /root/.nvm/versions/node/v22.14.0/bin/npm run start:env
+Environment="PATH=/root/.nvm/versions/node/v22.14.0/bin:/usr/bin:/bin"
+WorkingDirectory=/root/code-push/code-push-server/api
+Restart=always
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target
